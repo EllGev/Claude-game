@@ -92,6 +92,14 @@
     </section>
 
   </main>
+  <script>
+    // פתיחה ישירה של הקובץ (file://) חוסמת ES modules – מציגים הסבר במקום שהכפתור "לא יעשה כלום"
+    if (location.protocol === 'file:') {
+      document.getElementById('nickname-form').insertAdjacentHTML('afterbegin',
+        '<p class="error">⚠️ המשחק נפתח ישירות מהקובץ ולכן לא יעבוד. הריצו שרת מקומי ' +
+        '(<code dir="ltr">python -m http.server 8000</code>) ופתחו את http://localhost:8000 – ראו README.</p>');
+    }
+  </script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
