@@ -38,18 +38,6 @@ python3 -m http.server 8000
 
 ואז לפתוח בדפדפן: http://localhost:8000
 
-## העלאה לאינטרנט (Firebase Hosting)
-מהמחשב שלכם, בתיקיית הפרויקט (צריך [Node.js](https://nodejs.org)):
-
-```bash
-npm install -g firebase-tools
-firebase login
-firebase deploy --project YOUR_PROJECT_ID
-```
-
-הפקודה מעלה את המשחק וגם את כללי האבטחה. בסוף תקבלו כתובת כמו `https://YOUR_PROJECT_ID.web.app`, שעובדת גם בטלפון.
-את `YOUR_PROJECT_ID` מוצאים ב-Project settings, וזה אותו ערך כמו `projectId` ב-`js/firebase-config.js`.
-
 ## כללי אבטחה (`firestore.rules`) בקצרה
 - קריאת לוח המובילים – רק למשתמש מחובר (אנונימי מספיק).
 - כתיבת תוצאה – רק בשם המשתמש עצמו, רק השדות `uid`, `nickname`, `score`, `createdAt`;
