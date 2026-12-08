@@ -1,0 +1,20 @@
+# פריסה אוטומטית ל-Firebase Hosting בכל push (או ידנית מלשונית Actions).
+# דורש secret בשם FIREBASE_SERVICE_ACCOUNT בהגדרות הריפו – ראו README.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main, claude/snake-game]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: claude-game-7932a
+          channelId: live

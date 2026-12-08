@@ -38,6 +38,24 @@ python3 -m http.server 8000
 
 ואז לפתוח בדפדפן: http://localhost:8000
 
+## העלאה לאינטרנט (Firebase Hosting)
+כתובת המשחק: **https://claude-game-7932a.web.app**
+
+הפריסה נעשית אוטומטית דרך GitHub Actions (`.github/workflows/firebase-hosting.yml`) בכל push.
+הגדרה חד-פעמית:
+1. Firebase Console ← ⚙️ Project settings ← **Service accounts** ← **Generate new private key** ← יורד קובץ JSON.
+2. GitHub ← הריפו ← **Settings** ← Secrets and variables ← **Actions** ← **New repository secret**.
+   שם: `FIREBASE_SERVICE_ACCOUNT`, ערך: כל התוכן של קובץ ה-JSON.
+3. מחקו את קובץ ה-JSON מהמחשב – אסור לשמור אותו בריפו או לשתף אותו.
+4. GitHub ← **Actions** ← Deploy to Firebase Hosting ← **Run workflow**.
+
+אפשרות חלופית – פריסה מהמחשב (צריך Node.js):
+```bash
+npm install -g firebase-tools
+firebase login
+firebase deploy --only hosting
+```
+
 ## כללי אבטחה (`firestore.rules`) בקצרה
 - קריאת לוח המובילים – רק למשתמש מחובר (אנונימי מספיק).
 - כתיבת תוצאה – רק בשם המשתמש עצמו, רק השדות `uid`, `nickname`, `score`, `createdAt`;
