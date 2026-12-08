@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// כללי אבטחה למשחק הנחש.
+// נשמרים רק: uid אנונימי, כינוי, ניקוד וזמן יצירה. אין מידע אישי.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /scores/{scoreId} {
+      // קריאת לוח המובילים: רק למשתמשים מחוברים (גם אנונימיים)
+      allow read: if request.auth != null;
+
+      // יצירת תוצאה: רק בשם המשתמש עצמו ורק עם נתונים תקינים
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'nickname', 'score', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 15
+        && request.resource.data.score is int
+        && request.resource.data.score > 0
+        && request.resource.data.score <= 10000
+        && request.resource.data.score % 10 == 0
+        && request.resource.data.createdAt == request.time;
+
+      // אי אפשר לשנות או למחוק תוצאות קיימות
+      allow update, delete: if false;
+    }
+
+    // כל שאר המסד חסום
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

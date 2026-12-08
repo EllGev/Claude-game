@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Snake – נחש</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- מסך 1: פתיחה והוראות -->
+    <section id="screen-start" class="screen active" aria-labelledby="title-start">
+      <h1 id="title-start" class="logo">🐍 נחש</h1>
+      <div class="card instructions">
+        <h2>איך משחקים?</h2>
+        <ul>
+          <li>הובילו את הנחש אל התפוחים 🍎</li>
+          <li>כל תפוח = <strong>10 נקודות</strong> והנחש מתארך</li>
+          <li>כל 5 תפוחים – המהירות עולה</li>
+          <li>אסור להתנגש בקיר או בזנב של עצמכם!</li>
+        </ul>
+        <h3>שליטה</h3>
+        <p class="controls-desktop">💻 מחשב: חיצים או <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, רווח להשהיה</p>
+        <p class="controls-mobile">📱 טלפון: החליקו על הלוח או השתמשו בחיצים שמתחת ללוח</p>
+      </div>
+
+      <form id="nickname-form" class="card" autocomplete="off" novalidate>
+        <label for="nickname">בחרו כינוי (2–15 תווים)</label>
+        <input id="nickname" name="nickname" type="text" minlength="2" maxlength="15"
+               placeholder="לדוגמה: נחשון" required>
+        <p class="hint">אנחנו שומרים רק את הכינוי והניקוד – בלי שם, אימייל או כל מידע אישי אחר.</p>
+        <p id="start-error" class="error" role="alert" hidden></p>
+        <button id="btn-start" type="submit" class="btn primary">התחל לשחק</button>
+      </form>
+      <button id="btn-leaderboard-start" type="button" class="btn link">🏆 לוח מובילים</button>
+    </section>
+
+    <!-- מסך 2: משחק -->
+    <section id="screen-game" class="screen" aria-label="משחק">
+      <header class="hud">
+        <div class="hud-item"><span class="hud-label">ניקוד</span><span id="score">0</span></div>
+        <div class="hud-item"><span class="hud-label">שיא אישי</span><span id="best">0</span></div>
+        <button id="btn-pause" type="button" class="btn small" aria-label="השהיה">⏸</button>
+      </header>
+      <div class="board-wrap">
+        <canvas id="board" aria-label="לוח המשחק"></canvas>
+        <div id="pause-overlay" class="overlay" hidden>
+          <p>מושהה</p>
+          <button id="btn-resume" type="button" class="btn primary">המשך</button>
+        </div>
+        <div id="ready-overlay" class="overlay" hidden>
+          <p>מוכנים?</p>
+          <p class="small-text">לחצו על חץ או החליקו כדי להתחיל</p>
+        </div>
+      </div>
+      <!-- dir=ltr כדי ששמאל וימין לא יתהפכו ב-RTL -->
+      <div class="dpad" dir="ltr" aria-label="חיצי שליטה">
+        <button type="button" class="dpad-btn up" data-dir="up" aria-label="למעלה">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="left" aria-label="שמאלה">◀</button>
+        <button type="button" class="dpad-btn down" data-dir="down" aria-label="למטה">▼</button>
+        <button type="button" class="dpad-btn right" data-dir="right" aria-label="ימינה">▶</button>
+      </div>
+    </section>
+
+    <!-- מסך 3: סיום משחק -->
+    <section id="screen-over" class="screen" aria-labelledby="title-over">
+      <h1 id="title-over">המשחק נגמר!</h1>
+      <div class="card center">
+        <p class="big-score"><span id="final-score">0</span> נקודות</p>
+        <p id="new-best" class="badge" hidden>🎉 שיא אישי חדש!</p>
+        <p id="save-status" class="status" role="status"></p>
+      </div>
+      <div class="actions">
+        <button id="btn-again" type="button" class="btn primary">שחק שוב</button>
+        <button id="btn-leaderboard-over" type="button" class="btn">🏆 לוח מובילים</button>
+      </div>
+    </section>
+
+    <!-- מסך 4: לוח מובילים -->
+    <section id="screen-leaderboard" class="screen" aria-labelledby="title-lb">
+      <h1 id="title-lb">🏆 לוח מובילים</h1>
+      <div class="card">
+        <p id="lb-status" class="status" role="status"></p>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </div>
+      <div class="actions">
+        <button id="btn-lb-play" type="button" class="btn primary">שחק</button>
+        <button id="btn-lb-home" type="button" class="btn">מסך הפתיחה</button>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    // פתיחה ישירה של הקובץ (file://) חוסמת ES modules – מציגים הסבר במקום שהכפתור "לא יעשה כלום"
+    if (location.protocol === 'file:') {
+      document.getElementById('nickname-form').insertAdjacentHTML('afterbegin',
+        '<p class="error">⚠️ המשחק נפתח ישירות מהקובץ ולכן לא יעבוד. הריצו שרת מקומי ' +
+        '(<code dir="ltr">python -m http.server 8000</code>) ופתחו את http://localhost:8000 – ראו README.</p>');
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
