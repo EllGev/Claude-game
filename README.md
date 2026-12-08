@@ -24,7 +24,7 @@
 3. **התחברות אנונימית:** Build ← Authentication ← Get started ← Sign-in method ← Anonymous ← Enable ← Save.
 4. **מסד נתונים:** Build ← Firestore Database ← Create database ← בחרו מיקום (למשל `eur3`) ← Start in **production mode**.
 5. **כללי אבטחה:** ב-Firestore ← לשונית Rules ← מחקו את מה שיש, הדביקו את התוכן של [`firestore.rules`](firestore.rules) ← Publish.
-6. הדביקו את הערכים מסעיף 2 בקובץ [`js/firebase-config.js`](js/firebase-config.js).
+6. הדביקו את הערכים מסעיף 2 בקובץ [`public/js/firebase-config.js`](public/js/firebase-config.js).
    (הערכים האלה לא סודיים – הם מיועדים לקוד בדפדפן; ההגנה היא בכללי האבטחה.)
 
 > בלי שלב 6 המשחק עדיין עובד, אבל התוצאות לא נשמרות ואין לוח מובילים משותף.
@@ -33,7 +33,7 @@
 הקבצים משתמשים ב-ES modules, ולכן צריך שרת מקומי (פתיחה ישירה של הקובץ לא תעבוד):
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory public
 ```
 
 ואז לפתוח בדפדפן: http://localhost:8000
@@ -65,10 +65,15 @@ firebase deploy --only hosting
 ## מבנה הקבצים
 | קובץ | תפקיד |
 |---|---|
-| `index.html` | המסכים |
-| `css/style.css` | עיצוב רספונסיבי |
-| `js/game.js` | לוגיקת המשחק |
-| `js/main.js` | מסכים, שליטה, חיבור ל-Firebase |
-| `js/firebase.js` | התחברות אנונימית, שמירה ולוח מובילים |
-| `js/firebase-config.js` | הגדרות הפרויקט שלכם |
+| `README.md` | תיאור הפרויקט |
+| `PRD.md` | מסמך התכנון (מה המשחק, חוקים, מסכים) |
+| `CLAUDE.md` | הנחיות קבועות לסוכן |
+| `public/index.html` | המסכים |
+| `public/css/style.css` | עיצוב רספונסיבי |
+| `public/js/game.js` | לוגיקת המשחק |
+| `public/js/main.js` | מסכים, שליטה, חיבור ל-Firebase |
+| `public/js/firebase.js` | התחברות אנונימית, שמירה ולוח מובילים |
+| `public/js/firebase-config.js` | הגדרות הפרויקט |
+| `firebase.json` | הגדרות Firebase (Hosting + Firestore) |
 | `firestore.rules` | כללי אבטחה |
+| `.github/workflows/firebase-hosting.yml` | פריסה אוטומטית |
